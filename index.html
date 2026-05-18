@@ -1,277 +1,209 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dark Anime Progress</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contador de Maio</title>
 
   <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    body{
-      height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      overflow:hidden;
-      font-family:Arial, sans-serif;
-      color:white;
-
-      background:
-      linear-gradient(rgba(0,0,0,0.80), rgba(0,0,0,0.92)),
-      url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1971&auto=format&fit=crop');
-
-      background-size:cover;
-      background-position:center;
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
     }
 
-    .card{
-      width:90%;
-      max-width:520px;
-
-      background:rgba(10,10,15,0.88);
-
-      border:1px solid rgba(255,255,255,0.05);
-
-      border-radius:25px;
-
-      padding:35px;
-
-      backdrop-filter:blur(18px);
-
-      box-shadow:
-      0 0 50px rgba(0,0,0,0.8),
-      0 0 15px rgba(255,0,90,0.12);
+    .container {
+      text-align: center;
+      padding: 40px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 700px;
     }
 
-    h1{
-      text-align:center;
-      margin-bottom:35px;
-
-      font-size:2.5rem;
-
-      color:#ff2e74;
-
-      text-shadow:
-      0 0 10px rgba(255,46,116,0.8),
-      0 0 25px rgba(255,46,116,0.3);
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
     }
 
-    .contador-box{
-      text-align:center;
-      margin-bottom:40px;
+    .date {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      color: #cbd5e1;
     }
 
-    .contador{
-
-      font-size:5rem;
-      font-weight:bold;
-
-      color:#ffffff;
-
-      text-shadow:
-      0 0 15px rgba(255,255,255,0.2),
-      0 0 30px rgba(255,255,255,0.1);
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
     }
 
-    .sub{
-      margin-top:10px;
-      font-size:1rem;
-      opacity:0.6;
-      letter-spacing:2px;
+    .box {
+      background: rgba(255,255,255,0.12);
+      padding: 20px;
+      border-radius: 15px;
     }
 
-    .task{
-      margin-bottom:30px;
+    .number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #38bdf8;
     }
 
-    .task-title{
-      display:flex;
-      justify-content:space-between;
-      margin-bottom:10px;
-
-      font-size:0.95rem;
-
-      color:#d0d0d0;
+    .label {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #e2e8f0;
     }
 
-    .bar{
-
-      width:100%;
-      height:16px;
-
-      background:rgba(255,255,255,0.05);
-
-      border-radius:20px;
-
-      overflow:hidden;
-
-      border:1px solid rgba(255,255,255,0.03);
+    .progress-container {
+      margin-top: 35px;
     }
 
-    .fill{
-      height:100%;
-      border-radius:20px;
-      transition:0.6s;
+    .progress-bar {
+      width: 100%;
+      height: 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 999px;
+      overflow: hidden;
     }
 
-    .pink{
-      background:linear-gradient(90deg,#ff0055,#ff4f8b);
-
-      box-shadow:
-      0 0 12px rgba(255,0,85,0.7);
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 1s linear;
     }
 
-    .blue{
-      background:linear-gradient(90deg,#005eff,#4f9cff);
-
-      box-shadow:
-      0 0 12px rgba(0,94,255,0.7);
+    .percent {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: #cbd5e1;
     }
 
-    .green{
-      background:linear-gradient(90deg,#00c26e,#00ff99);
+    @media (max-width: 600px) {
+      .counter {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-      box-shadow:
-      0 0 12px rgba(0,255,153,0.6);
+      .number {
+        font-size: 2.2rem;
+      }
     }
-
-    .footer{
-      text-align:center;
-      margin-top:25px;
-
-      opacity:0.45;
-
-      font-size:0.85rem;
-
-      letter-spacing:1px;
-    }
-
-    /* brilho suave */
-
-    .card::before{
-      content:'';
-
-      position:absolute;
-
-      inset:0;
-
-      border-radius:25px;
-
-      pointer-events:none;
-
-      background:
-      linear-gradient(
-      130deg,
-      rgba(255,255,255,0.03),
-      transparent,
-      rgba(255,255,255,0.02)
-      );
-    }
-
   </style>
 </head>
 <body>
 
-<div class="card">
+  <div class="container">
+    <h1>📅 Contador de Maio</h1>
 
-  <h1>☠ DARK PROGRESS ☠</h1>
-
-  <div class="contador-box">
-
-    <div class="contador" id="dias">0</div>
-
-    <div class="sub">
-      MAIO • 2026
+    <div class="date" id="currentDate">
+      Carregando...
     </div>
 
+    <div class="counter">
+      <div class="box">
+        <div class="number" id="day">0</div>
+        <div class="label">Dia</div>
+      </div>
+
+      <div class="box">
+        <div class="number" id="hours">00</div>
+        <div class="label">Horas</div>
+      </div>
+
+      <div class="box">
+        <div class="number" id="minutes">00</div>
+        <div class="label">Minutos</div>
+      </div>
+
+      <div class="box">
+        <div class="number" id="seconds">00</div>
+        <div class="label">Segundos</div>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="percent" id="percent">
+        0% de Maio concluído
+      </div>
+    </div>
   </div>
 
-  <!-- MISSÃO PRINCIPAL -->
+  <script>
+    function updateCounter() {
+      const now = new Date();
 
-  <div class="task">
+      const day = now.getDate();
+      const month = now.getMonth(); // Maio = 4
 
-    <div class="task-title">
-      <span>Missão Principal</span>
-      <span id="t1">6/15</span>
-    </div>
+      // Verifica se está em Maio
+      if (month !== 4) {
+        document.getElementById("currentDate").innerText =
+          "Este contador funciona apenas em Maio.";
+        return;
+      }
 
-    <div class="bar">
-      <div class="fill pink" id="bar1"></div>
-    </div>
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
 
-  </div>
+      document.getElementById("day").innerText = day;
+      document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
 
-  <!-- BOSS -->
+      document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
 
-  <div class="task">
+      document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
 
-    <div class="task-title">
-      <span>Boss Fight</span>
-      <span id="t2">2/3</span>
-    </div>
+      // Data formatada
+      const options = {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      };
 
-    <div class="bar">
-      <div class="fill blue" id="bar2"></div>
-    </div>
+      document.getElementById("currentDate").innerText =
+        now.toLocaleDateString("pt-BR", options);
 
-  </div>
+      // Progresso de Maio
+      const totalDays = 31;
 
-  <!-- SIDE QUEST -->
+      const progress =
+        ((day - 1) +
+        hours / 24 +
+        minutes / 1440 +
+        seconds / 86400) / totalDays * 100;
 
-  <div class="task">
+      document.getElementById("progress").style.width =
+        progress.toFixed(2) + "%";
 
-    <div class="task-title">
-      <span>Side Quest</span>
-      <span id="t3">01/15</span>
-    </div>
+      document.getElementById("percent").innerText =
+        progress.toFixed(2) + "% de Maio concluído";
+    }
 
-    <div class="bar">
-      <div class="fill green" id="bar3"></div>
-    </div>
-
-  </div>
-
-  <div class="footer">
-    NIGHT MODE ENABLED
-  </div>
-
-</div>
-
-<script>
-
-  // CONTADOR
-
-  const inicio = new Date('2026-05-01');
-  const hoje = new Date();
-
-  const dias = Math.floor(
-    (hoje - inicio) / (1000 * 60 * 60 * 24)
-  ) + 1;
-
-  document.getElementById('dias').innerText = dias;
-
-  // PROGRESSOS
-
-  let progresso1 = 6;
-  let progresso2 = 2;
-  let progresso3 = 1;
-
-  document.getElementById('bar1').style.width =
-    (progresso1 / 15) * 100 + '%';
-
-  document.getElementById('bar2').style.width =
-    (progresso2 / 3) * 100 + '%';
-
-  document.getElementById('bar3').style.width =
-    (progresso3 / 15) * 100 + '%';
-
-</script>
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
 
 </body>
 </html>
