@@ -24,7 +24,7 @@
       background:
       linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
       url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1974&auto=format&fit=crop');
-      
+
       background-size:cover;
       background-position:center;
     }
@@ -92,19 +92,16 @@
     }
 
     .pink{
-      width:0%;
       background:linear-gradient(90deg,#ff4fc3,#ff8ae2);
       box-shadow:0 0 10px #ff4fc3;
     }
 
     .blue{
-      width:0%;
       background:linear-gradient(90deg,#4fa3ff,#7dc7ff);
       box-shadow:0 0 10px #4fa3ff;
     }
 
     .green{
-      width:0%;
       background:linear-gradient(90deg,#00ff99,#7dffb3);
       box-shadow:0 0 10px #00ff99;
     }
@@ -128,10 +125,11 @@
     <div class="sub">Dias de Maio</div>
   </div>
 
+  <!-- MISSÃO PRINCIPAL -->
   <div class="task">
     <div class="task-title">
       <span>Missão Principal</span>
-      <span id="t1">0/15</span>
+      <span id="t1">6/15</span>
     </div>
 
     <div class="bar">
@@ -139,10 +137,11 @@
     </div>
   </div>
 
+  <!-- BOSS FIGHT -->
   <div class="task">
     <div class="task-title">
       <span>Boss Fight</span>
-      <span id="t2">0/3</span>
+      <span id="t2">2/3</span>
     </div>
 
     <div class="bar">
@@ -150,10 +149,11 @@
     </div>
   </div>
 
+  <!-- SIDE QUEST -->
   <div class="task">
     <div class="task-title">
       <span>Side Quest</span>
-      <span id="t3">0/15</span>
+      <span id="t3">01/15</span>
     </div>
 
     <div class="bar">
@@ -168,6 +168,7 @@
 </div>
 
 <script>
+
   // CONTADOR DE MAIO
   const inicio = new Date('2026-05-01');
   const hoje = new Date();
@@ -178,33 +179,21 @@
 
   document.getElementById('dias').innerText = dias;
 
-  // PROGRESSOS
-  let progresso1 = 0;
-  let progresso2 = 0;
-  let progresso3 = 0;
+  // VALORES DOS PROGRESSOS
+  let progresso1 = 6;
+  let progresso2 = 2;
+  let progresso3 = 1;
 
-  function atualizar() {
+  // ATUALIZA BARRAS
+  document.getElementById('bar1').style.width =
+    (progresso1 / 15) * 100 + '%';
 
-    document.getElementById('t1').innerText =
-      `${progresso1}/15`;
+  document.getElementById('bar2').style.width =
+    (progresso2 / 3) * 100 + '%';
 
-    document.getElementById('t2').innerText =
-      `${progresso2}/3`;
+  document.getElementById('bar3').style.width =
+    (progresso3 / 15) * 100 + '%';
 
-    document.getElementById('t3').innerText =
-      `${progresso3}/15`;
-
-    document.getElementById('bar1').style.width =
-      (progresso1 / 15) * 100 + '%';
-
-    document.getElementById('bar2').style.width =
-      (progresso2 / 3) * 100 + '%';
-
-    document.getElementById('bar3').style.width =
-      (progresso3 / 15) * 100 + '%';
-  }
-
-  atualizar();
 </script>
 
 </body>
