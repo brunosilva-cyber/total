@@ -3,68 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contador de Maio</title>
+  <title>Anime Progress</title>
 
   <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #111, #222);
-      font-family: Arial, sans-serif;
-      color: white;
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
     }
 
-    .box {
-      text-align: center;
-      background: rgba(255,255,255,0.08);
-      padding: 40px;
-      border-radius: 20px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family:Arial, sans-serif;
+      overflow:hidden;
+      color:white;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
+      url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1974&auto=format&fit=crop');
+      
+      background-size:cover;
+      background-position:center;
     }
 
-    h1 {
-      margin-bottom: 20px;
-      font-size: 2rem;
+    .card{
+      width:90%;
+      max-width:500px;
+      background:rgba(20,20,30,0.75);
+      border:2px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      padding:35px;
+      box-shadow:0 0 35px rgba(0,0,0,0.6);
     }
 
-    .contador {
-      font-size: 4rem;
-      font-weight: bold;
-      color: #00ff99;
+    h1{
+      text-align:center;
+      margin-bottom:30px;
+      font-size:2.3rem;
+      color:#ff8ae2;
+      text-shadow:0 0 10px #ff4fc3;
     }
 
-    .texto {
-      margin-top: 15px;
-      font-size: 1.2rem;
-      opacity: 0.8;
+    .contador-box{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .contador{
+      font-size:5rem;
+      font-weight:bold;
+      color:#7dffb3;
+      text-shadow:0 0 20px #00ff99;
+    }
+
+    .sub{
+      margin-top:10px;
+      opacity:0.8;
+      font-size:1.1rem;
+    }
+
+    .task{
+      margin-bottom:25px;
+    }
+
+    .task-title{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:8px;
+      font-size:1rem;
+    }
+
+    .bar{
+      width:100%;
+      height:18px;
+      background:rgba(255,255,255,0.1);
+      border-radius:30px;
+      overflow:hidden;
+    }
+
+    .fill{
+      height:100%;
+      border-radius:30px;
+      transition:0.5s;
+    }
+
+    .pink{
+      width:0%;
+      background:linear-gradient(90deg,#ff4fc3,#ff8ae2);
+      box-shadow:0 0 10px #ff4fc3;
+    }
+
+    .blue{
+      width:0%;
+      background:linear-gradient(90deg,#4fa3ff,#7dc7ff);
+      box-shadow:0 0 10px #4fa3ff;
+    }
+
+    .green{
+      width:0%;
+      background:linear-gradient(90deg,#00ff99,#7dffb3);
+      box-shadow:0 0 10px #00ff99;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:20px;
+      opacity:0.7;
+      font-size:0.9rem;
     }
   </style>
 </head>
 <body>
 
-  <div class="box">
-    <h1>Contador de Maio</h1>
-    <div class="contador" id="contador">0</div>
-    <div class="texto" id="texto"></div>
+<div class="card">
+
+  <h1>✨ Anime Progress ✨</h1>
+
+  <div class="contador-box">
+    <div class="contador" id="dias">0</div>
+    <div class="sub">Dias de Maio</div>
   </div>
 
-  <script>
-    const inicio = new Date('2026-05-01');
-    const fim = new Date('2026-05-31');
-    const hoje = new Date();
+  <div class="task">
+    <div class="task-title">
+      <span>Missão Principal</span>
+      <span id="t1">0/15</span>
+    </div>
 
-    const totalDias = Math.ceil((fim - inicio) / (1000 * 60 * 60 * 24));
-    const diasPassados = Math.ceil((hoje - inicio) / (1000 * 60 * 60 * 24));
+    <div class="bar">
+      <div class="fill pink" id="bar1"></div>
+    </div>
+  </div>
 
-    document.getElementById('contador').innerText = diasPassados;
+  <div class="task">
+    <div class="task-title">
+      <span>Boss Fight</span>
+      <span id="t2">0/3</span>
+    </div>
 
-    document.getElementById('texto').innerText =
-      `De ${totalDias} dias de maio`;
-  </script>
+    <div class="bar">
+      <div class="fill blue" id="bar2"></div>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-title">
+      <span>Side Quest</span>
+      <span id="t3">0/15</span>
+    </div>
+
+    <div class="bar">
+      <div class="fill green" id="bar3"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    🌸 Powered by GitHub Pages 🌸
+  </div>
+
+</div>
+
+<script>
+  // CONTADOR DE MAIO
+  const inicio = new Date('2026-05-01');
+  const hoje = new Date();
+
+  const dias = Math.floor(
+    (hoje - inicio) / (1000 * 60 * 60 * 24)
+  ) + 1;
+
+  document.getElementById('dias').innerText = dias;
+
+  // PROGRESSOS
+  let progresso1 = 0;
+  let progresso2 = 0;
+  let progresso3 = 0;
+
+  function atualizar() {
+
+    document.getElementById('t1').innerText =
+      `${progresso1}/15`;
+
+    document.getElementById('t2').innerText =
+      `${progresso2}/3`;
+
+    document.getElementById('t3').innerText =
+      `${progresso3}/15`;
+
+    document.getElementById('bar1').style.width =
+      (progresso1 / 15) * 100 + '%';
+
+    document.getElementById('bar2').style.width =
+      (progresso2 / 3) * 100 + '%';
+
+    document.getElementById('bar3').style.width =
+      (progresso3 / 15) * 100 + '%';
+  }
+
+  atualizar();
+</script>
 
 </body>
 </html>
