@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de Maio</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #111, #222);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .contador {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #00ff99;
+    }
+
+    .texto {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Contador de Maio</h1>
+    <div class="contador" id="contador">0</div>
+    <div class="texto" id="texto"></div>
+  </div>
+
+  <script>
+    const inicio = new Date('2026-05-01');
+    const fim = new Date('2026-05-31');
+    const hoje = new Date();
+
+    const totalDias = Math.ceil((fim - inicio) / (1000 * 60 * 60 * 24));
+    const diasPassados = Math.ceil((hoje - inicio) / (1000 * 60 * 60 * 24));
+
+    document.getElementById('contador').innerText = diasPassados;
+
+    document.getElementById('texto').innerText =
+      `De ${totalDias} dias de maio`;
+  </script>
+
+</body>
+</html>
